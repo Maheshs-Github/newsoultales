@@ -29,6 +29,7 @@ const InvitationPopup = ({ isOpen, onClose }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus("submitting");
+    console.log("In Submit");
     try {
       await fetch(SCRIPT_URL, {
         method: "POST",

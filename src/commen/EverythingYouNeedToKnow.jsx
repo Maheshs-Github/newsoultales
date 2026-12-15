@@ -22,9 +22,8 @@ const EverythingYouNeedToKnow = () => {
     {
       title: "What it costs",
       lines: [
-        "₹60,000 per person if you book by 30th November 2026.",
-        "₹72,000 per person after that.",
-        "Save ₹12,000 by booking early. ₹20,000 holds your place, and the rest can be paid in parts.",
+        "₹72,000 per person.",
+        "₹20,000 holds your place, and the rest can be paid in parts.",
       ],
     },
     {

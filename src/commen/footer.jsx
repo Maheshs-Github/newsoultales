@@ -1,18 +1,18 @@
 import React, { useEffect, useRef, useState } from "react";
 import footerBg from "../assets/footerimg.webp";
 import footerlogo from "../assets/footerlogo.webp";
-import { MoveRight } from "lucide-react";
+import { MoveRight, Phone } from "lucide-react";
 import InvitationPopup from "./InvitationPopup";
 import { Link } from "react-router-dom";
 
 const Footer = () => {
   const quickLinks = [
-    "True North",
-    "The Valley",
-    "The Six Days",
-    "What You Take Back",
-    "What This Is Not",
-    "Preeti - Founder",
+    { label: "True North", id: "home" },
+    { label: "The Valley", id: "the-valley" },
+    { label: "The Six Days", id: "the-six-days" },
+    { label: "What You Take Back", id: "what-you-take-back" },
+    { label: "What This Is Not", id: "what-this-is-not" },
+    { label: "Preeti - Founder", id: "founder" },
   ];
   const [isInvitationOpen, setIsInvitationOpen] = useState(false);
   const socialLinks = ["Instagram", "LinkedIn", "Twitter/X", "Facebook"];
@@ -81,13 +81,13 @@ const Footer = () => {
               Quick Link
             </h3>
             <ul className="space-y-2 text-sm text-white/80">
-              {quickLinks.map((link, index) => (
-                <li key={index}>
+              {quickLinks.map((link) => (
+                <li key={link.id}>
                   <a
-                    href="#"
+                    href={`/#${link.id}`}
                     className="transition-opacity hover:opacity-70 font-[inter] text-lg"
                   >
-                    {link}
+                    {link.label}
                   </a>
                 </li>
               ))}
@@ -104,9 +104,13 @@ const Footer = () => {
             <p className="mt-4 font-['Syne'] text-sm text-white/90 sm:text-base">
               11–16 February 2027 · Tirthan Valley
             </p>
-            <p className="mt-1 font-['Syne'] text-sm text-white/70 sm:text-base">
-              Book by 30th November and save ₹12,000.
-            </p>
+            <a
+              href="tel:+919209168121"
+              className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-1.5 font-['Syne'] text-sm tracking-wider text-white/80 transition-colors duration-300 hover:border-white/60 hover:text-white sm:text-base"
+            >
+              <Phone size={14} />
+              +91 92091 68121
+            </a>
 
             <button
               onClick={() => setIsInvitationOpen(true)}
@@ -224,12 +228,12 @@ const Footer = () => {
             </p>
           </Link>
           <div className="flex gap-4">
-            <a href="/privacy-policy" className="hover:opacity-70">
+            <Link to="/privacy-policy" className="hover:opacity-70">
               Privacy Policy
-            </a>
-            <a href="/terms-and-conditions" className="hover:opacity-70">
+            </Link>
+            <Link to="/terms-and-conditions" className="hover:opacity-70">
               Terms &amp; Conditions
-            </a>
+            </Link>
           </div>
         </div>
       </div>

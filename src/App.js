@@ -8,12 +8,13 @@ import Footer from './commen/footer';
 import PrivacyPolicy from './PrivacyPolicy';
 import TermsAndConditions from './Term&Condition';
 import ThankYou from './commen/ThankYou';
+import ScrollToTop from './commen/ScrollToTop';
 // import TermsAndConditions from './TermsAndConditions';
 
 function App() {
   return (
     <BrowserRouter>
-      
+      <ScrollToTop />
 
       <Routes>
         <Route
@@ -41,6 +42,7 @@ function App() {
           path="/privacy-policy"
           element={
             <>
+              <Header />
               <PrivacyPolicy />
               <Footer />
             </>
@@ -51,6 +53,7 @@ function App() {
           path="/terms-and-conditions"
           element={
             <>
+              <Header />
               <TermsAndConditions />
               <Footer />
             </>
